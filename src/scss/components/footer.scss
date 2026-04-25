@@ -1,5 +1,6 @@
 .footer {
-  background: #32445c;
+  background: #111415;
+
   @include media(desktop) {
   }
 }
@@ -36,19 +37,44 @@
 .footer-list {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 16px;
 
   @include media(desktop) {
-    align-items: end;
+    flex-direction: row;
+    justify-content: center;
+    gap: 36px;
+  }
+}
+
+.footer-list-item {
+  @include media(desktop) {
+    &:first-child {
+      position: relative;
+
+      &::after {
+        content: '|';
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.5;
+        text-align: center;
+        color: #54f4ff;
+        position: absolute;
+        bottom: 0;
+        right: -17px;
+      }
+    }
   }
 }
 
 .footer-link {
-  font-family: 'Heebo', sans-serif;
-  font-weight: 400;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
   font-size: 16px;
   line-height: 1.5;
-  color: #edeeec;
+  text-align: center;
+  color: #54f4ff;
   transition: color 0.3s ease-in-out;
 
   @include media(desktop) {
@@ -61,12 +87,12 @@
 }
 
 .footer-bottom-text {
-  font-family: 'Heebo', sans-serif;
+  font-family: 'Rajdhani', sans-serif;
   font-weight: 400;
   font-size: 11px;
   line-height: 1.5;
-  text-align: right;
-  color: #edeeec;
+  text-align: center;
+  color: #54f4ff;
 
   @include media(desktop) {
     font-size: 12px;
